@@ -14,6 +14,8 @@ function getClient() {
   return (client ??= new S3Client({
     endpoint: process.env.AWS_ENDPOINT_URL,
     region: process.env.AWS_DEFAULT_REGION ?? "auto",
+    // Self-hosted S3 stores (Garage, MinIO) serve buckets by path, not subdomain.
+    forcePathStyle: process.env.AWS_S3_FORCE_PATH_STYLE === "true",
   }))
 }
 
